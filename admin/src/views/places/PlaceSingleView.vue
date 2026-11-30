@@ -144,150 +144,149 @@ onMounted(async () => {
 </script>
 
 <template>
-    <nav class="nav-container">
-        <RouterLink 
-            to="/admin/places"
-            class="button-light"
-        >
-            Retour à la liste
-        </RouterLink>
-    </nav>
-    <div v-if="isLoadingPlace">
-        Chargement en cours...
-    </div>
-    <div v-else-if="error">
-        {{ error }}
-    </div>
-    <template v-else>
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h1>{{ place.name }}</h1>
-            <TagStatus :status="place.status"/>
-        </div>
-        <p style="font-size: 0.8rem;">Dernière mise à jour enregistré : {{ toFormateDateTime(new Date(place.updatedAt  ?? place.createdAt))  }}</p>
-        
-        <!-- Metrics card -->
-        <div v-if="!eventsPlace" style="color: var(--red-soft);">Aucune donnée de metrique est disponible actuellement</div>
-        <div v-else style="display: flex; gap: 1rem;">
-            <MetricsCard
-                description="Consultations"
-                :value="eventsPlace.consulted"
-            />
-            <MetricsCard 
-                description="Demandes d'information"
-                :value="eventsPlace.requested"
-            />
-        </div>
-
-        <section>
-            <h2>Informations générales</h2>
-            <section style="margin-bottom: 1rem;">
-                <h3>Description</h3>
-                <p>{{ place.description || 'Aucune description pour le moment' }}</p>
-            </section>
-            <div style="display: flex; gap: 5rem; flex-wrap: wrap;">
-                <section>
-                    <h3>Catégorie</h3>
-                    <p>
-                        {{ place.category?.categoryName || 'Aucune catégorie séléctionnée' }}
-                    </p>
-                </section>
-                <section>
-                    <h3>Types d'exploitation</h3>
-                    <p v-if="place.exploitationTypes?.length === 0">Aucun type d'exploitation séléctionné pour le moment</p>
-                    <ul v-else style="list-style: initial; margin-inline-start: 1.5rem;">
-                        <li v-for="type in place.exploitationTypes" :key="type.exploitationTypeId">
-                            {{ type.exploitationTypeName }}
-                        </li>
-                    </ul>
-                </section>
-            </div>
-        </section>
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;">
-            <section>
-                <h2>Photographies</h2>
-                <template v-if="place.images?.length === 0">
-                    <h3>Images</h3>
-                    <p>Aucune image séléctionnée pour le moment</p>
-                </template>
-                <template v-else>
-                    <h3>{{ place.images.length > 1 ? 'Images' : 'Image' }} ({{ place.images.length }})</h3>
-                    <ul style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem; max-width: 800px;">
-                        <li v-for="image in place.images" :key="image.imageId">
-                            <ImagePlace style="" :source="image"/>
-                        </li>
-                    </ul>
-                </template>
-            </section>
-            <div v-if="visibleButtonGroup"
-                role="group"
-                aria-label="Actions liées au lieu"
-                style="display: flex; align-items: stretch; width: 350px; flex-direction: column; gap: 0.5rem;"
+    <div class="container">
+        <nav class="nav-container">
+            <RouterLink
+                to="/admin/places"
+                class="button-light"
             >
-                <ButtonPrimary
-                    @click="handleUpdate"
-                >
-                    Modifier
-                </ButtonPrimary>
-
-                <ButtonSecondary v-if="place.status !== 'published'"
-                    variant="error"
-                    @click="showDeletionWarning"
-                >
-                    Supprimer
-                </ButtonSecondary>
-                <ButtonSecondary v-else 
-                    @click="showWarningBox"
-                >
-                    Archiver
-                </ButtonSecondary>
-            </div>
-            <template v-else>
-                <WarningCard v-if="deletionState.warning"
-                    :title="`Vous êtes sur le point de supprimer le lieu « ${place.name} ». Ses images seront conservées.`"
-                    style="width: 350px;"
-                    @cancel="handleCancelDeletion"
-                    @confirm="handleDeletion"
-                />
-                <InProgressCard v-else-if="deletionState.inProgress"
-                    style="width: 350px;"
-                    title="Suppression en cours..."
-                />
-                <SuccessCard v-else-if="deletionState.success"
-                    style="width: 350px;"
-                    title="Le lieu a bien été supprimé."
-                />
-                <ErrorCard v-else-if="deletionState.error"
-                    style="width: 350px;"
-                    title="Échec de la suppression"
-                    :error="deletionError"
-                    :cancel-path="null"
-                    @retry="handleDeletion"
-                    @cancel="handleCancelDeletion"
-                />
-                <WarningCard v-else-if="archivingState.warning"
-                    title="Vous êtes sur le point d'archiver ce lieu."
-                    style="width: 350px;"
-                    @cancel="handleCancelArchiving"
-                    @confirm="handleArchiving"
-                />
-                <InProgressCard v-else-if="archivingState.inProgress"
-                    style="width: 350px;"
-                    title="Archivage en cours..."
-                />
-                <SuccessCard v-else-if="archivingState.success"
-                    style="width: 350px;"
-                    title="Le lieu a bien été archivé."
-                />
-                <ErrorCard v-else-if="archivingState.error"
-                    style="width: 350px;"
-                    title="Échec de l'archivage"
-                    :error="archivingError"
-                    :cancel-path="null"
-                    @retry="handleArchiving"
-                    @cancel="handleCancelArchiving"
-                />
-
-            </template>
+                Retour à la liste
+            </RouterLink>
+        </nav>
+        <div v-if="isLoadingPlace">
+            Chargement en cours...
         </div>
-    </template>
+        <div v-else-if="error">
+            {{ error }}
+        </div>
+        <template v-else>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>{{ place.name }}</h1>
+                <TagStatus :status="place.status"/>
+            </div>
+            <p style="font-size: 0.8rem;">Dernière mise à jour enregistré : {{ toFormateDateTime(new Date(place.updatedAt  ?? place.createdAt))  }}</p>
+        
+            <!-- Metrics card -->
+            <div v-if="!eventsPlace" style="color: var(--red-soft);">Aucune donnée de metrique est disponible actuellement</div>
+            <div v-else style="display: flex; gap: 1rem;">
+                <MetricsCard
+                    description="Consultations"
+                    :value="eventsPlace.consulted"
+                />
+                <MetricsCard
+                    description="Demandes d'information"
+                    :value="eventsPlace.requested"
+                />
+            </div>
+            <section>
+                <h2>Informations générales</h2>
+                <section style="margin-bottom: 1rem;">
+                    <h3>Description</h3>
+                    <p>{{ place.description || 'Aucune description pour le moment' }}</p>
+                </section>
+                <div style="display: flex; gap: 5rem; flex-wrap: wrap;">
+                    <section>
+                        <h3>Catégorie</h3>
+                        <p>
+                            {{ place.category?.categoryName || 'Aucune catégorie séléctionnée' }}
+                        </p>
+                    </section>
+                    <section>
+                        <h3>Types d'exploitation</h3>
+                        <p v-if="place.exploitationTypes?.length === 0">Aucun type d'exploitation séléctionné pour le moment</p>
+                        <ul v-else style="list-style: initial; margin-inline-start: 1.5rem;">
+                            <li v-for="type in place.exploitationTypes" :key="type.exploitationTypeId">
+                                {{ type.exploitationTypeName }}
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </section>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;">
+                <section>
+                    <h2>Photographies</h2>
+                    <template v-if="place.images?.length === 0">
+                        <h3>Images</h3>
+                        <p>Aucune image séléctionnée pour le moment</p>
+                    </template>
+                    <template v-else>
+                        <h3>{{ place.images.length > 1 ? 'Images' : 'Image' }} ({{ place.images.length }})</h3>
+                        <ul style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem; max-width: 800px;">
+                            <li v-for="image in place.images" :key="image.imageId">
+                                <ImagePlace style="" :source="image"/>
+                            </li>
+                        </ul>
+                    </template>
+                </section>
+                <div v-if="visibleButtonGroup"
+                    role="group"
+                    aria-label="Actions liées au lieu"
+                    style="display: flex; align-items: stretch; width: 350px; flex-direction: column; gap: 0.5rem;"
+                >
+                    <ButtonPrimary
+                        @click="handleUpdate"
+                    >
+                        Modifier
+                    </ButtonPrimary>
+                    <ButtonSecondary v-if="place.status !== 'published'"
+                        variant="error"
+                        @click="showDeletionWarning"
+                    >
+                        Supprimer
+                    </ButtonSecondary>
+                    <ButtonSecondary v-else
+                        @click="showWarningBox"
+                    >
+                        Archiver
+                    </ButtonSecondary>
+                </div>
+                <template v-else>
+                    <WarningCard v-if="deletionState.warning"
+                        :title="`Vous êtes sur le point de supprimer le lieu « ${place.name} ». Ses images seront conservées.`"
+                        style="width: 350px;"
+                        @cancel="handleCancelDeletion"
+                        @confirm="handleDeletion"
+                    />
+                    <InProgressCard v-else-if="deletionState.inProgress"
+                        style="width: 350px;"
+                        title="Suppression en cours..."
+                    />
+                    <SuccessCard v-else-if="deletionState.success"
+                        style="width: 350px;"
+                        title="Le lieu a bien été supprimé."
+                    />
+                    <ErrorCard v-else-if="deletionState.error"
+                        style="width: 350px;"
+                        title="Échec de la suppression"
+                        :error="deletionError"
+                        :cancel-path="null"
+                        @retry="handleDeletion"
+                        @cancel="handleCancelDeletion"
+                    />
+                    <WarningCard v-else-if="archivingState.warning"
+                        title="Vous êtes sur le point d'archiver ce lieu."
+                        style="width: 350px;"
+                        @cancel="handleCancelArchiving"
+                        @confirm="handleArchiving"
+                    />
+                    <InProgressCard v-else-if="archivingState.inProgress"
+                        style="width: 350px;"
+                        title="Archivage en cours..."
+                    />
+                    <SuccessCard v-else-if="archivingState.success"
+                        style="width: 350px;"
+                        title="Le lieu a bien été archivé."
+                    />
+                    <ErrorCard v-else-if="archivingState.error"
+                        style="width: 350px;"
+                        title="Échec de l'archivage"
+                        :error="archivingError"
+                        :cancel-path="null"
+                        @retry="handleArchiving"
+                        @cancel="handleCancelArchiving"
+                    />
+                </template>
+            </div>
+        </template>
+    </div>
 </template>
