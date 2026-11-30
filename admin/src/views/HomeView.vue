@@ -1,3 +1,88 @@
+<script setup>
+import Box from '@/components/box.vue';
+import MetricsCard from './sharedViews/MetricsCard.vue';
+import TopTable from '@/components/TopTable.vue';
+import { ref } from 'vue';
+import TaskList from '@/components/TaskList.vue';
+import ButtonRedirection from '@/components/buttons/ButtonRedirection.vue';
+
+const data = ref([]);
+
+data.value = [
+    {placeId: 1, name: 'test', consulted: 10, requested: 4},
+    {placeId: 2, name: 'test', consulted: 10, requested: 4},
+    {placeId: 3, name: 'test', consulted: 10, requested: 4},
+    {placeId: 4, name: 'test', consulted: 10, requested: 4},
+    {placeId: 5, name: 'test', consulted: 10, requested: 4}
+]
+
+</script>
+
 <template>
-    <h1>Accueil</h1>
+    <div class="container-main">
+        <h1>Tableau de board</h1>
+        <p>Bienvenu sur votre espace administrateur. Voici un aperçu de l’activité de Private Place. - 90 derniers jours</p>
+        <div style="display: flex; gap: var(--space-medium);">
+            <MetricsCard description="Consultations" :value="320"/>
+            <MetricsCard description="Demandes d'information" :value="142"/>
+            <MetricsCard description="Taux de conversion" :value="17"/>
+        </div>
+        <div style="display: flex; gap: var(--space-small); height: 450px;">
+            <Box class="topFive">
+                <h2>Top 5 des lieux</h2>
+                <p style="font-size: 0.8rem;">Par taux de conversion</p>
+                <TopTable :data="data"/>
+            </Box>
+            <Box >
+                <h2>A traiter</h2>
+                <TaskList/>
+            </Box>
+        </div>
+        <h2>Accès rapide</h2>
+        <div class="button-container" role="group">
+            <ButtonRedirection route-name="places_home">
+                <template #icon>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin preview-icon">
+                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </template>
+                Gérer les lieux
+            </ButtonRedirection>
+            <ButtonRedirection route-name="categories-home">
+                <template #icon>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folders preview-icon">
+                        <path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"/>
+                        <path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"/>
+                    </svg>
+                </template>
+                Gérer les catégories
+            </ButtonRedirection>
+            <ButtonRedirection route-name="exploitation-types_home">
+                <template #icon>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-todo preview-icon">
+                        <path d="M13 5h8"/>
+                        <path d="M13 12h8"/>
+                        <path d="M13 19h8"/>
+                        <path d="m3 17 2 2 4-4"/>
+                        <rect x="3" y="4" width="6" height="6" rx="1"/>
+                    </svg>
+                </template>
+                Gérer les types d'exploitation
+            </ButtonRedirection>
+        </div>
+    </div>
 </template>
+
+<style scoped>
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.button-container button {
+    width: 100%;
+}
+
+</style>
