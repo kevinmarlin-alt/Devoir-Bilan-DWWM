@@ -3,7 +3,7 @@ import { Place } from "../models/Place.js";
 import { ExploitationType } from '../models/ExploitationType.js';
 import { Image } from '../models/Image.js'
 
-export const findById = async (id, transaction) => {
+export const findById = async (id, transaction = undefined) => {
     return await Place.findOne({
         where: { placeId: id },
         transaction,

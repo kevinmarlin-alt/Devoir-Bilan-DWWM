@@ -9,7 +9,6 @@ import exploitationTypesRouter from './routes/exploitationTypes.route.js';
 import { authenticate } from './middlewares/auth.middleware.js';
 import placesRouter from './routes/places.route.js';
 import imagesRouter from './routes/images.route.js';
-import { mongoDatabase } from './db/mongodb.js';
 import eventsRouter from './routes/events.route.js';
 
 export const createApp = () => {
@@ -35,13 +34,9 @@ export const createApp = () => {
     app.use('/api/admin/places', authenticate, placesRouter);
     app.use('/api/admin/images', authenticate, imagesRouter);
 
+
     app.use('/api/events', eventsRouter);
 
-    app.get('/api/events', async (req, res) => {
-        const events = await mongoDatabase.find().toArray();
-
-        res.status(200).json(events);
-    })
 
     app.use(errorHandler);
 

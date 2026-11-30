@@ -1,24 +1,20 @@
-import { MongoClient } from 'mongodb';
-import { AppError } from '../errors/AppError.js';
+import mongoose from 'mongoose';
 
-const EVENTS_COLLECTION = 'events-private-place';
+let connectionPromise = null;
 
-class MongoDatabase {
-  constructor(uri) {
-    this.client = new MongoClient(uri);
-    this.collection = this.client.db().collection(EVENTS_COLLECTION);
+export async function connectDB() {
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(process.env.MONGODB_URI, {
+        dbName: 'private-place-events-db'
+      })
+      .catch((error) => {
+        connectionPromise = null;
+        throw error;
+      });
   }
 
-  async getCollection() {
-    return this.collection;
-  }
+  await connectionPromise;
 
-  async disconnect() {
-    await this.client.close();
-  }
+  return mongoose.connection;
 }
-
-const database = new MongoDatabase(process.env.MONGODB_URI);
-
-export const mongoDatabase = await database.getCollection();
-export const disconnectMongoDatabase = () => database.disconnect();
