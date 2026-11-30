@@ -295,3 +295,9 @@ table button {
     flex-direction: column;
     gap: var(--space-medium);
 }
+
+.container-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xtralarge);
+}

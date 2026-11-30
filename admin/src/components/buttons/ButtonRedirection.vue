@@ -32,7 +32,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-small) var(--space-medium);
+    padding: var(--space-medium);
     border: 1px solid var(--champagne);
     border-radius: var(--radius-medium);
     background-color: var(--black-700);
