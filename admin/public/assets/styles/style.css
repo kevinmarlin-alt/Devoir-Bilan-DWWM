@@ -59,6 +59,7 @@
   /* Border */
   --input-border-color: var(--ivory);
   --metrics-border-color: var(--black-500);
+  --box-border-color: var(--black-500);
   --table-border-color: var(--black-500);
   --card-border: var(--black-500);
   --success-border: var(--green-soft);
@@ -80,6 +81,7 @@
   --card-success-background: var(--green-dark);
   --card-failed-background: var(--red-dark);
   --metric-background: var(--black-700);
+  --box-background: var(--black-700);
   --success-background: var(--green-dark);
   --error-background: var(--red-dark);
   --warning-background: var(--amber-dark);
@@ -104,7 +106,7 @@ h1 {
 h2 {
   font-family: "Baskervville Regular", serif;
   font-size: 1.5rem;
-  margin-bottom: var(--space-medium);
+  /* margin-bottom: var(--space-medium); */
 }
 
 h3 {
@@ -243,9 +245,7 @@ button:hover {
 /* Table */
 table {
   background-color: var(--table-background);
-  border: 1px solid var(--table-border-color);
-  border-radius: var(--radius-medium);
-  padding: var(--space-large);
+
   width: 100%;
   /* font-size: 0.8rem; */
 }
@@ -288,4 +288,10 @@ table button {
     justify-content: center;
     gap: 2rem;
     height: 300px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-medium);
 }
