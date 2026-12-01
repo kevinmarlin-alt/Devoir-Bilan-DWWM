@@ -1,4 +1,4 @@
-import '../../db/mongodb2.js'
+import '../../db/mongodb.js'
 import mongoose from "mongoose";
 
 const { Schema, model } = mongoose;
@@ -12,7 +12,7 @@ const requestedPlace = new Schema(
     }
 )
 
-const RequestedPlace = model(
+export const RequestedPlace = model(
     'RequestedPlace',
     requestedPlace,
     'requested-places'
