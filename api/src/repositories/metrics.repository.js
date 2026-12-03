@@ -12,3 +12,17 @@ export const findNumberOfConsultationsById = async (placeId) => {
 export const findNumberOfRequestById = async (placeId) => {
     return await RequestedPlace.countDocuments({ placeId: placeId });
 }
+
+export const countConsultationsForPlacesSince = async (placeIds, since) => {
+    return await ConsultedPlace.countDocuments({
+        placeId: { $in: placeIds },
+        createdAt: { $gte: since }
+    });
+}
+
+export const countRequestsForPlacesSince = async (placeIds, since) => {
+    return await RequestedPlace.countDocuments({
+        placeId: { $in: placeIds },
+        createdAt: { $gte: since }
+    });
+}

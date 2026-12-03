@@ -12,6 +12,18 @@ export const getAllPlaces= async () => {
     return places;
 }
 
+export const getAllEventsOfPlaces_OnXDays = async (numberOfDays) => {
+    const response = await apiFetch(`api/events/search${numberOfDays && `?days=${numberOfDays}`}`)
+
+    if (!response.ok) {
+        return []
+    }
+    
+    const eventsPLace = await response.json();
+
+    return eventsPLace;
+}
+
 export const getEventsPlace = async (placeId) => {
     const response = await apiFetch(`api/events/${placeId}`)
 

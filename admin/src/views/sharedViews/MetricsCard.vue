@@ -1,14 +1,15 @@
 <script setup>
 defineProps({
     description: String,
-    value: Number
+    value: Number,
+    unit: { type: String, required: false }
 })
 </script>
 
 <template>
     <div class="metric-card">
         <p>{{ description }}</p>
-        <span>{{ value }}</span>
+        <span>{{ value }}{{ unit ?? unit }}</span>
     </div>
 </template>
 

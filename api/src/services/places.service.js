@@ -1,4 +1,4 @@
-import { createOne, findAll, findById, findByIdForUpdate, findBySlug, updateOne, deleteOne, changeStatus } from "../repositories/places.repository.js"
+import { createOne, findAll, findById, findByIdForUpdate, findBySlug, updateOne, deleteOne, changeStatus, findAllPublished } from "../repositories/places.repository.js"
 import { findCategoryById } from '../repositories/categories.repository.js';
 import { getExploitationTypeById } from '../repositories/exploitationTypes.repository.js';
 import { assignImagesToPlace, clearImagesFromPlace, findImageById } from '../repositories/images.repository.js';
@@ -222,4 +222,9 @@ export const deleteOnePlace = async (placeId) => {
         await clearImagesFromPlace(placeId, transaction);
         await deleteOne(placeId, transaction);
     });
+}
+
+export const getAllPublishedPlaces = async () => {
+    const publishedPlaces = await findAllPublished();
+    return publishedPlaces
 }

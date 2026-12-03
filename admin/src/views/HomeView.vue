@@ -1,31 +1,45 @@
 <script setup>
-import Box from '@/components/box.vue';
+import Box from '@/components/Box.vue';
 import MetricsCard from './sharedViews/MetricsCard.vue';
 import TopTable from '@/components/TopTable.vue';
-import { ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import TaskList from '@/components/TaskList.vue';
 import ButtonRedirection from '@/components/buttons/ButtonRedirection.vue';
+import { getAllEventsOfPlaces_OnXDays } from '@/services/places.service.js';
 
-const data = ref([]);
+const allEvents = ref({});
 
-data.value = [
-    {placeId: 1, name: 'test', consulted: 10, requested: 4},
-    {placeId: 2, name: 'test', consulted: 10, requested: 4},
-    {placeId: 3, name: 'test', consulted: 10, requested: 4},
-    {placeId: 4, name: 'test', consulted: 10, requested: 4},
-    {placeId: 5, name: 'test', consulted: 10, requested: 4}
-]
+const rate = computed(() => {
+    if(allEvents.value.requested === 0) {
+        return 0
+    }
+    return allEvents.value.consulted / allEvents.value.requested
+})
+
+onMounted(async () => {
+    try {
+        allEvents.value = await getAllEventsOfPlaces_OnXDays(30);
+        
+    } catch (err) {
+        allEvents.value = {
+            consulted: 0,
+            requested: 0
+        }
+    }
+})
 
 </script>
 
 <template>
+    {{ allEvents }}
     <div class="container-main">
         <h1>Tableau de board</h1>
         <p>Bienvenu sur votre espace administrateur. Voici un aperçu de l’activité de Private Place. - 90 derniers jours</p>
+        <div></div>
         <div style="display: flex; gap: var(--space-medium);">
-            <MetricsCard description="Consultations" :value="320"/>
-            <MetricsCard description="Demandes d'information" :value="142"/>
-            <MetricsCard description="Taux de conversion" :value="17"/>
+            <MetricsCard description="Consultations" :value="allEvents.consulted"/>
+            <MetricsCard description="Demandes d'information" :value="allEvents.requested"/>
+            <MetricsCard description="Taux de conversion" :value="rate" unit="%"/>
         </div>
         <div style="display: flex; gap: var(--space-small); height: 450px;">
             <Box class="topFive">
