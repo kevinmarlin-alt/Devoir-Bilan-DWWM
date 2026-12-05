@@ -74,7 +74,7 @@ export const findAll = async () => {
 export const findAllPublished = async () => {
     return await Place.findAll({
         where: { status : 'published'},
-        attributes: ['placeId']
+        attributes: ['placeId', 'name']
     })
 }
 

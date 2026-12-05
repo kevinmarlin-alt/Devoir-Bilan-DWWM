@@ -1,26 +1,37 @@
 <script setup>
-import Box from '@/components/Box.vue';
+import { computed, onMounted, ref } from 'vue';
+
 import MetricsCard from './sharedViews/MetricsCard.vue';
 import TopTable from '@/components/TopTable.vue';
-import { computed, onMounted, ref } from 'vue';
+import Box from '@/components/Box.vue';
 import TaskList from '@/components/TaskList.vue';
 import ButtonRedirection from '@/components/buttons/ButtonRedirection.vue';
+
 import { getAllEventsOfPlaces_OnXDays } from '@/services/places.service.js';
+import { getTopFivePlaces } from '@/services/events.service.js';
 
 const allEvents = ref({});
+const topFive = ref([])
 
 const rate = computed(() => {
     if(allEvents.value.requested === 0) {
         return 0
     }
     return allEvents.value.consulted / allEvents.value.requested
-})
+});
 
 onMounted(async () => {
     try {
-        allEvents.value = await getAllEventsOfPlaces_OnXDays(30);
+        const [eventsOn30Days, topFiveEvents] = await Promise.all([
+            getAllEventsOfPlaces_OnXDays(30),
+            getTopFivePlaces()
+        ]) ;
+
+        allEvents.value = eventsOn30Days;
+        topFive.value = topFiveEvents;
         
     } catch (err) {
+        console.log(err)
         allEvents.value = {
             consulted: 0,
             requested: 0
@@ -31,7 +42,6 @@ onMounted(async () => {
 </script>
 
 <template>
-    {{ allEvents }}
     <div class="container-main">
         <h1>Tableau de board</h1>
         <p>Bienvenu sur votre espace administrateur. Voici un aperçu de l’activité de Private Place. - 90 derniers jours</p>
@@ -41,11 +51,11 @@ onMounted(async () => {
             <MetricsCard description="Demandes d'information" :value="allEvents.requested"/>
             <MetricsCard description="Taux de conversion" :value="rate" unit="%"/>
         </div>
-        <div style="display: flex; gap: var(--space-small); height: 450px;">
+        <div style="display: flex; gap: var(--space-small); height: 400px;">
             <Box class="topFive">
                 <h2>Top 5 des lieux</h2>
                 <p style="font-size: 0.8rem;">Par taux de conversion</p>
-                <TopTable :data="data"/>
+                <TopTable :data="topFive"/>
             </Box>
             <Box >
                 <h2>A traiter</h2>

@@ -1,4 +1,4 @@
-import { getAllEventsOfAllPublishedPlaces, getNumberOfViewsPlace } from "../services/metrics.service.js";
+import { getAllEventsOfAllPublishedPlaces, getNumberOfViewsPlace, getTopFiveEvents } from "../services/metrics.service.js";
 import { isParamsExiste } from "../validators/params.validator.js"
 import { AppError } from '../errors/AppError.js'
 
@@ -32,4 +32,10 @@ export const getAllEventsOnXDays = async (req, res) => {
         consulted : nbrConsultations,
         requested : nbrRequest,
     });
+}
+
+export const getTopFiveEventsOfPlace = async (req, res) => {
+    const events = await getTopFiveEvents();
+
+    res.status(200).json(events)
 }
